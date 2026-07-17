@@ -363,7 +363,7 @@ func (r SubscriptionPlanResource) sdkObjectFromResourceData(d *schema.ResourceDa
 
 	// Payment preferences
 	paymentPreferencesData := d.Get("payment_preferences").([]interface{})
-	if len(taxesData) == 1 {
+	if len(paymentPreferencesData) == 1 {
 		paymentPreferenceData := paymentPreferencesData[0].(map[string]interface{})
 		setupFeesData := paymentPreferenceData["setup_fee"].([]interface{})
 		setupFeeData := setupFeesData[0].(map[string]interface{})

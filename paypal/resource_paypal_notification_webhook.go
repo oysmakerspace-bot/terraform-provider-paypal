@@ -96,6 +96,12 @@ func (r WebhookResource) Read(d *schema.ResourceData, m interface{}) error {
 func (r WebhookResource) Update(d *schema.ResourceData, m interface{}) error {
 	client := m.(*paypalSdk.Client)
 
+	eventTypeNamesInterfaces := d.Get("event_types").([]interface{})
+	eventTypeNames := []string{}
+	for _, eventTypeNameInterface := range eventTypeNamesInterfaces {
+		eventTypeNames = append(eventTypeNames, eventTypeNameInterface.(string))
+	}
+
 	webhook, err := client.UpdateWebhook(context.Background(), d.Id(), []paypalSdk.WebhookField{
 		{
 			Operation: "replace",
@@ -105,7 +111,7 @@ func (r WebhookResource) Update(d *schema.ResourceData, m interface{}) error {
 		{
 			Operation: "replace",
 			Path:      "/event_types",
-			Value:     r.eventTypeNamesToEventTypes(d.Get("event_types").([]string)),
+			Value:     r.eventTypeNamesToEventTypes(eventTypeNames),
 		},
 	})
 	if err != nil {
